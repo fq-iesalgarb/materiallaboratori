@@ -780,7 +780,7 @@
       // 1. Material de vidre i contenidors
       { id: 'vas-precipitats', name: 'Vas de precipitats', category: 'Material de vidre i contenidors', desc: 'Conté, barreja i escalfa líquids; mesures només aproximades.', imgUrl: 'img/vas-precipitats.webp' },
       { id: 'erlenmeyer', name: 'Erlenmeyer', category: 'Material de vidre i contenidors', desc: 'Permet agitar líquids sense esquitxar i escalfar dissolucions.', imgUrl: 'img/erlenmeyer.webp' },
-      { id: 'tub-assaig', name: 'Tub d’assaig', category: 'Material de vidre i contenidors', desc: 'S’utilitza per fer petites reaccions químiques i proves qualitatives.', imgUrl: 'img/tub-assaig.webp' },
+      { id: 'tub-assaig', name: 'Tub d’assaig', category: 'Material de vidre i contenidors', desc: 'S’utilitza per fer petites reaccions químiques i proves qualitatives.', imgUrl: 'img/bureta.webp' },
       { id: 'cristallitzador', name: 'Cristal·litzador', category: 'Material de vidre i contenidors', desc: 'Recipient ample i baix per evaporar dissolvents i cristal·litzar sòlids.', imgUrl: 'img/cristallitzador.webp' },
       { id: 'vidre-rellotge', name: 'Vidre de rellotge', category: 'Material de vidre i contenidors', desc: 'Serveix per pesar sòlids en petites quantitats o cobrir vasos.', imgUrl: 'img/vidre-rellotge.webp' },
       { id: 'flasco-rentador', name: 'Flascó rentador', category: 'Material de vidre i contenidors', desc: 'Conté aigua destil·lada per esbandir i rentar material de vidre.', imgUrl: 'img/flasco-rentador.webp' },
@@ -789,7 +789,7 @@
       // 2. Mesura de volums
       { id: 'proveta', name: 'Proveta', category: 'Mesura de volums', desc: 'Cilindre graduat per mesurar volums de líquids en', tex: '\\text{mL}', descEnd: 'amb bona precisió.', imgUrl: 'img/proveta.webp' },
       { id: 'pipeta', name: 'Pipeta', category: 'Mesura de volums', desc: 'Transfereix i mesura volums petits de líquid amb gran exactitud.', imgUrl: 'img/pipeta.webp' },
-      { id: 'bureta', name: 'Bureta', category: 'Mesura de volums', desc: 'Dispensador amb clau per abocar líquids gota a gota en valoracions.', imgUrl: 'img/bureta.webp' },
+      { id: 'bureta', name: 'Bureta', category: 'Mesura de volums', desc: 'Dispensador amb clau per abocar líquids gota a gota en valoracions.', imgUrl: 'img/tub-assaig.webp' },
       { id: 'matras-aforat', name: 'Matràs aforat', category: 'Mesura de volums', desc: 'Prepara dissolucions amb un volum exacte marcat a la línia d’aforament.', imgUrl: 'img/matras-aforat.webp' },
 
       // 3. Mesura de massa, longitud i temperatura
@@ -818,8 +818,8 @@
       // 6. Electricitat i electrònica
       { id: 'font-alimentacio', name: 'Font d’alimentació', category: 'Electricitat i electrònica', desc: 'Subministra corrent elèctric regulat en', tex: '\\text{V}', descEnd: 'a un circuit.', imgUrl: 'img/font-alimentacio.webp' },
       { id: 'polimetre', name: 'Polímetre digital', category: 'Electricitat i electrònica', desc: 'Mesura magnituds elèctriques com voltatge, intensitat i resistència.', imgUrl: 'img/polimetre.webp' },
-      { id: 'cable-banana', name: 'Cable amb terminal de banana', category: 'Electricitat i electrònica', desc: 'Conductor per connectar fonts d’alimentació i aparells de mesura.', imgUrl: 'img/cable-banana.webp' },
-      { id: 'cable-cocodril', name: 'Cable amb terminal de cocodril', category: 'Electricitat i electrònica', desc: 'Cable amb pinça dentada per subjectar fàcilment components d’un circuit.', imgUrl: 'img/cable-cocodril.webp' },
+      { id: 'cable-banana', name: 'Cable amb terminal de banana', category: 'Electricitat i electrònica', desc: 'Conductor per connectar fonts d’alimentació i aparells de mesura.', imgUrl: 'img/cable-cocodril.webp' },
+      { id: 'cable-cocodril', name: 'Cable amb terminal de cocodril', category: 'Electricitat i electrònica', desc: 'Cable amb pinça dentada per subjectar fàcilment components d’un circuit.', imgUrl: 'img/cable-banana.webp' },
       { id: 'led', name: 'LED', category: 'Electricitat i electrònica', desc: 'Díode emissor de llum que condueix el corrent en un sol sentit.', imgUrl: 'img/led.webp' },
       { id: 'resistencia', name: 'Resistència', category: 'Electricitat i electrònica', desc: 'Component que oposa resistència al pas del corrent elèctric (mesurada en', tex: '\\Omega', descEnd: ').', imgUrl: 'img/resistencia.webp' }
     ];
@@ -885,8 +885,8 @@
       {
         imgUrl: 'img/escenes/escena-7.webp',
         targets: [
-          { id: 'cable-cocodril', left: 20, top: 61 },
-          { id: 'cable-banana', left: 50, top: 61 },
+          { id: 'cable-banana', left: 20, top: 61 },
+          { id: 'cable-cocodril', left: 50, top: 61 },
           { id: 'capsula-porcellana', left: 72, top: 51 },
           { id: 'cullera', left: 84, top: 64 }
         ]
