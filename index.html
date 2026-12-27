@@ -64,7 +64,7 @@
     }
 
     .header-content {
-      max-width: 1050px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -105,7 +105,7 @@
 
     /* Contenidor principal */
     main {
-      max-width: 1050px;
+      max-width: 1080px;
       width: 100%;
       margin: 1.5rem auto;
       padding: 0 1rem;
@@ -117,17 +117,19 @@
       display: flex;
       gap: 0.75rem;
       margin-bottom: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
       flex: 1;
+      min-width: 190px;
       padding: 0.85rem 1rem;
       background-color: var(--surface-color);
       border: 2px solid var(--border-color);
       border-radius: 0.75rem;
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -232,7 +234,7 @@
       background-color: var(--border-color);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .progress-fill {
@@ -264,21 +266,33 @@
 
     .quiz-options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 0.75rem;
     }
 
+    @media (max-width: 768px) {
+      .quiz-options { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
     .option-btn {
-      padding: 0.95rem 1rem;
+      padding: 0.85rem 0.75rem;
       background-color: var(--bg-color);
       border: 2px solid var(--border-color);
       border-radius: 0.75rem;
       color: var(--text-primary);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
     }
 
     .option-btn:hover:not(:disabled) {
@@ -321,6 +335,141 @@
 
     .btn-primary:hover {
       background-color: var(--accent-hover);
+    }
+
+    /* --- ESTILS ACTIVITAT ARROSSEGA I IDENTIFICA (ESCENES) --- */
+    .drag-instructions {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .scene-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 1.25rem;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      background-color: #e2e8f0;
+      box-shadow: var(--shadow);
+    }
+
+    .scene-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .drop-zone {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 86px;
+      max-width: 155px;
+      min-height: 36px;
+      padding: 0.3rem 0.55rem;
+      background-color: rgba(255, 255, 255, 0.78);
+      border: 2px dashed var(--accent-color);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(2px);
+      line-height: 1.15;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      background-color: rgba(37, 99, 235, 0.22);
+      transform: translate(-50%, -50%) scale(1.06);
+      border-style: solid;
+    }
+
+    .drop-zone.filled {
+      background-color: rgba(22, 163, 74, 0.92);
+      border: 2px solid #14532d;
+      color: #ffffff;
+      cursor: default;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .drop-zone.shake {
+      animation: shakeErr 0.35s ease;
+      background-color: rgba(220, 38, 38, 0.85);
+      border-color: #7f1d1d;
+      color: #ffffff;
+    }
+
+    @keyframes shakeErr {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25% { transform: translate(calc(-50% - 6px), -50%); }
+      75% { transform: translate(calc(-50% + 6px), -50%); }
+    }
+
+    .drag-feedback {
+      text-align: center;
+      min-height: 1.6rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .labels-bank-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    .labels-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+      padding: 0.9rem;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+    }
+
+    .drag-chip {
+      padding: 0.4rem 0.7rem;
+      background-color: var(--surface-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: grab;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .drag-chip:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .drag-chip.selected {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .drag-chip.used {
+      display: none;
     }
 
     /* --- ESTILS GUIA D'ESTUDI PER CATEGORIES --- */
@@ -486,7 +635,7 @@
     <div class="header-content">
       <div class="brand">
         <h1>IES Algarb · Física i Química</h1>
-        <p>Material de laboratori i electricitat (34 estris)</p>
+        <p>Material de laboratori i electricitat</p>
       </div>
       <button class="theme-toggle" id="themeToggle" aria-label="Canviar tema">
         <span id="themeIcon">🌙</span>
@@ -498,14 +647,15 @@
   <main>
     <div class="tabs">
       <button class="tab-btn active" data-tab="quiz">📝 Quiz de Cartes</button>
-      <button class="tab-btn" data-tab="study">📖 Guia d'Estudi per Categories</button>
+      <button class="tab-btn" data-tab="drag">🎯 Arrossega i Identifica</button>
+      <button class="tab-btn" data-tab="study">📖 Guia d'Estudi</button>
     </div>
 
     <div id="cheatAlert" class="alert-banner">
-      ⚠️ <strong>Mode estudi activat:</strong> Per evitar consultes durant la prova, s'ha reiniciat automàticament la partida del <em>Quiz</em>.
+      ⚠️ <strong>Mode estudi activat:</strong> Per evitar consultes durant la prova, s'han reiniciat automàticament les activitats d'avaluació.
     </div>
 
-    <!-- PESTAÑA 1: QUIZ -->
+    <!-- PESTAÑA 1: QUIZ DE CARTES -->
     <section id="tab-quiz" class="tab-panel active">
       <div class="card">
         <div id="quizActive">
@@ -538,7 +688,46 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: GUIA D'ESTUDI PER CATEGORIES -->
+    <!-- PESTAÑA 2: ARROSSEGA I IDENTIFICA (8 ESCENES, 32 MATERIALS) -->
+    <section id="tab-drag" class="tab-panel">
+      <div class="card">
+        <div id="dragActive">
+          <div class="quiz-stats">
+            <span id="dragCounter">Escena 1 de 8</span>
+            <span id="dragScore">Identificats: 0 / 32</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="dragProgress"></div>
+          </div>
+
+          <p class="drag-instructions">
+            Arrossega el nom correcte sobre cadascun dels 4 objectes de la imatge <em>(o fes clic a un nom i després clic al requadre de la imatge)</em>.
+          </p>
+
+          <div class="scene-wrapper" id="sceneWrapper">
+            <img id="sceneImg" class="scene-img" src="" alt="Escena de laboratori">
+            <div id="dropZonesContainer"></div>
+          </div>
+
+          <p class="drag-feedback" id="dragFeedback"></p>
+
+          <div style="text-align: center; margin-bottom: 1rem;">
+            <button class="btn-primary" id="nextSceneBtn" style="display: none; margin-top: 0;">Següent escena →</button>
+          </div>
+
+          <p class="labels-bank-title">Banc de materials (32 noms)</p>
+          <div class="labels-bank" id="labelsBank"></div>
+        </div>
+
+        <div id="dragEnd" style="display: none; text-align: center; padding: 1.5rem 0;">
+          <h2 style="font-size: 1.6rem; margin-bottom: 0.5rem;">🏆 Has identificat tots els 32 materials!</h2>
+          <p id="dragFinalText" style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem;"></p>
+          <button class="btn-primary" id="restartDragBtn">Tornar a començar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: GUIA D'ESTUDI PER CATEGORIES -->
     <section id="tab-study" class="tab-panel">
       <div class="card">
         <h2 style="margin-bottom: 0.35rem;">Guia d'Estudi: 34 materials de laboratori</h2>
@@ -585,7 +774,7 @@
     }
 
     // =========================================================================
-    // Dades dels 34 materials agrupats per categories
+    // Dades dels 34 materials (per al Quiz i la Guia d'Estudi)
     // =========================================================================
     const LAB_MATERIALS = [
       // 1. Material de vidre i contenidors
@@ -635,11 +824,93 @@
       { id: 'resistencia', name: 'Resistència', category: 'Electricitat i electrònica', desc: 'Component que oposa resistència al pas del corrent elèctric (mesurada en', tex: '\\Omega', descEnd: ').', imgUrl: 'img/resistencia.webp' }
     ];
 
+    // =========================================================================
+    // Dades de les 8 escenes (32 materials per arrossegar)
+    // =========================================================================
+    const DRAG_SCENES = [
+      {
+        imgUrl: 'img/escenes/escena-1.webp',
+        targets: [
+          { id: 'bec-bunsen', left: 23, top: 44 },
+          { id: 'termometre', left: 30, top: 82 },
+          { id: 'erlenmeyer', left: 53, top: 50 },
+          { id: 'peu-de-rei', left: 73, top: 76 }
+        ]
+      },
+      {
+        imgUrl: 'img/escenes/escena-2.webp',
+        targets: [
+          { id: 'gresol', left: 11, top: 72 },
+          { id: 'proveta', left: 27, top: 44 },
+          { id: 'font-alimentacio', left: 58, top: 54 },
+          { id: 'embut', left: 85, top: 68 }
+        ]
+      },
+      {
+        imgUrl: 'img/escenes/escena-3.webp',
+        targets: [
+          { id: 'matras-aforat', left: 24, top: 52 },
+          { id: 'tripode-reixeta', left: 48, top: 38 },
+          { id: 'flasco-rentador', left: 73, top: 48 },
+          { id: 'morter', left: 81, top: 76 }
+        ]
+      },
+      {
+        imgUrl: 'img/escenes/escena-4.webp',
+        targets: [
+          { id: 'balanca', left: 25, top: 74 },
+          { id: 'nou-pinca-suport', left: 61, top: 42 },
+          { id: 'bureta', left: 76, top: 48 },
+          { id: 'cristallitzador', left: 84, top: 84 }
+        ]
+      },
+      {
+        imgUrl: 'img/escenes/escena-5.webp',
+        targets: [
+          { id: 'pipeta', left: 20, top: 55 },
+          { id: 'vidre-rellotge', left: 39, top: 55 },
+          { id: 'vareta', left: 57, top: 55 },
+          { id: 'paper-filtre', left: 82, top: 52 }
+        ]
+      },
+      {
+        imgUrl: 'img/escenes/escena-6.webp',
+        targets: [
+          { id: 'polimetre', left: 25, top: 48 },
+          { id: 'resistencia', left: 52, top: 77 },
+          { id: 'vas-precipitats', left: 71, top: 58 },
+          { id: 'espatula', left: 86, top: 81 }
+        ]
+      },
+      {
+        imgUrl: 'img/escenes/escena-7.webp',
+        targets: [
+          { id: 'cable-cocodril', left: 20, top: 61 },
+          { id: 'cable-banana', left: 50, top: 61 },
+          { id: 'capsula-porcellana', left: 72, top: 51 },
+          { id: 'cullera', left: 84, top: 64 }
+        ]
+      },
+      {
+        imgUrl: 'img/escenes/escena-8.webp',
+        targets: [
+          { id: 'gradeta', left: 28, top: 44 },
+          { id: 'escombreta', left: 34, top: 70 },
+          { id: 'embut-decantacio', left: 76, top: 52 },
+          { id: 'tub-assaig', left: 72, top: 76 }
+        ]
+      }
+    ];
+
     function formatDesc(item) {
       if (item.tex) {
         return `${item.desc} ${mInline(item.tex)} ${item.descEnd || ''}`;
       }
       return item.desc;
+    }
+
+    function getMaterialById(id) {
+      return LAB_MATERIALS.find(m => m.id === id);
     }
 
     function renderImgTag(item) {
@@ -653,7 +924,7 @@
     }
 
     // =========================================================================
-    // Visor Modal (Lightbox) per veure la imatge al 100%
+    // Visor Modal (Lightbox)
     // =========================================================================
     const imgModal = document.getElementById('imgModal');
     const modalImg = document.getElementById('modalImg');
@@ -665,7 +936,6 @@
     function openModal(item, showCaption = true) {
       modalImg.src = item.imgUrl;
       modalImg.alt = showCaption ? item.name : 'Imatge de material de laboratori';
-
       if (showCaption) {
         modalTitle.textContent = item.name;
         modalDesc.innerHTML = formatDesc(item);
@@ -673,7 +943,6 @@
       } else {
         modalCaption.style.display = 'none';
       }
-
       imgModal.classList.add('open');
     }
 
@@ -683,12 +952,8 @@
     }
 
     modalClose.addEventListener('click', closeModal);
-    imgModal.addEventListener('click', (e) => {
-      if (e.target === imgModal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && imgModal.classList.contains('open')) closeModal();
-    });
+    imgModal.addEventListener('click', (e) => { if (e.target === imgModal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && imgModal.classList.contains('open')) closeModal(); });
 
     // =========================================================================
     // Mode Lluminós / Fosc
@@ -726,6 +991,7 @@
 
         if (target === 'study') {
           initQuiz();
+          initDragActivity();
           cheatAlert.style.display = 'block';
         } else {
           cheatAlert.style.display = 'none';
@@ -734,7 +1000,7 @@
     });
 
     // =========================================================================
-    // Lògica del Quiz (34 preguntes)
+    // Lògica del Quiz de Cartes (34 preguntes)
     // =========================================================================
     let quizOrder = [];
     let currentQ = 0;
@@ -761,7 +1027,6 @@
 
       const quizImageBox = document.getElementById('quizImage');
       quizImageBox.innerHTML = renderImgTag(item);
-      // Clic per ampliar la imatge al 100% (sense mostrar el nom per no revelar la resposta)
       quizImageBox.onclick = () => openModal(item, false);
 
       document.getElementById('quizFeedback').style.display = 'none';
@@ -794,9 +1059,7 @@
           `✅ <strong>Correcte!</strong> <em>(${item.category})</em> — ${formatDesc(item)}`;
       } else {
         clickedBtn.classList.add('wrong');
-        allBtns.forEach(b => {
-          if (b.textContent === item.name) b.classList.add('correct');
-        });
+        allBtns.forEach(b => { if (b.textContent === item.name) b.classList.add('correct'); });
         document.getElementById('feedbackText').innerHTML =
           `❌ <strong>Incorrecte.</strong> Aquest material és <strong>${item.name}</strong> <em>(${item.category})</em> — ${formatDesc(item)}`;
       }
@@ -818,6 +1081,185 @@
     });
 
     document.getElementById('restartQuizBtn').addEventListener('click', initQuiz);
+
+    // =========================================================================
+    // Lògica de l'activitat Arrossega i Identifica (8 escenes / 32 materials)
+    // =========================================================================
+    let currentSceneIdx = 0;
+    let totalMatched = 0;
+    let totalErrors = 0;
+    let sceneMatched = 0;
+    let selectedChipId = null;
+    let matchedIds = new Set();
+
+    function initDragActivity() {
+      currentSceneIdx = 0;
+      totalMatched = 0;
+      totalErrors = 0;
+      matchedIds = new Set();
+      selectedChipId = null;
+
+      document.getElementById('dragActive').style.display = 'block';
+      document.getElementById('dragEnd').style.display = 'none';
+
+      renderLabelsBank();
+      renderScene();
+    }
+
+    function renderLabelsBank() {
+      const bank = document.getElementById('labelsBank');
+      bank.innerHTML = '';
+
+      // Només els 32 IDs que apareixen a les 8 escenes, ordenats alfabèticament
+      const sceneIds = DRAG_SCENES.flatMap(s => s.targets.map(t => t.id));
+      const items = sceneIds
+        .map(id => getMaterialById(id))
+        .filter(Boolean)
+        .sort((a, b) => a.name.localeCompare(b.name, 'ca'));
+
+      items.forEach(item => {
+        const chip = document.createElement('div');
+        chip.className = 'drag-chip';
+        chip.draggable = true;
+        chip.textContent = item.name;
+        chip.dataset.id = item.id;
+
+        chip.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.id);
+          selectedChipId = item.id;
+          highlightChip(item.id);
+        });
+
+        chip.addEventListener('click', () => {
+          if (chip.classList.contains('used')) return;
+          if (selectedChipId === item.id) {
+            selectedChipId = null;
+            highlightChip(null);
+          } else {
+            selectedChipId = item.id;
+            highlightChip(item.id);
+          }
+        });
+
+        bank.appendChild(chip);
+      });
+    }
+
+    function highlightChip(id) {
+      document.querySelectorAll('.drag-chip').forEach(c => {
+        c.classList.toggle('selected', c.dataset.id === id);
+      });
+    }
+
+    function renderScene() {
+      const scene = DRAG_SCENES[currentSceneIdx];
+      sceneMatched = 0;
+
+      document.getElementById('dragCounter').textContent = `Escena ${currentSceneIdx + 1} de ${DRAG_SCENES.length}`;
+      document.getElementById('dragScore').textContent = `Identificats: ${totalMatched} / 32`;
+      document.getElementById('dragProgress').style.width = `${(totalMatched / 32) * 100}%`;
+      document.getElementById('dragFeedback').textContent = '';
+      document.getElementById('nextSceneBtn').style.display = 'none';
+
+      const sceneImg = document.getElementById('sceneImg');
+      sceneImg.src = scene.imgUrl;
+      sceneImg.alt = `Escena ${currentSceneIdx + 1} de material de laboratori`;
+
+      const container = document.getElementById('dropZonesContainer');
+      container.innerHTML = '';
+
+      scene.targets.forEach((t, idx) => {
+        const zone = document.createElement('div');
+        zone.className = 'drop-zone';
+        zone.style.left = `${t.left}%`;
+        zone.style.top = `${t.top}%`;
+        zone.dataset.targetId = t.id;
+        zone.textContent = `${idx + 1}. ?`;
+
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (!zone.classList.contains('filled')) zone.classList.add('drag-over');
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const droppedId = e.dataTransfer.getData('text/plain') || selectedChipId;
+          if (droppedId) checkDrop(zone, droppedId);
+        });
+
+        zone.addEventListener('click', () => {
+          if (zone.classList.contains('filled')) return;
+          if (selectedChipId) {
+            checkDrop(zone, selectedChipId);
+          } else {
+            const fb = document.getElementById('dragFeedback');
+            fb.style.color = 'var(--text-secondary)';
+            fb.textContent = 'Primer selecciona o arrossega un nom del banc inferior.';
+          }
+        });
+
+        container.appendChild(zone);
+      });
+    }
+
+    function checkDrop(zone, chipId) {
+      if (zone.classList.contains('filled')) return;
+      const targetId = zone.dataset.targetId;
+      const fb = document.getElementById('dragFeedback');
+
+      if (chipId === targetId) {
+        const mat = getMaterialById(targetId);
+        zone.classList.add('filled');
+        zone.textContent = `✓ ${mat.name}`;
+
+        const chip = document.querySelector(`.drag-chip[data-id="${chipId}"]`);
+        if (chip) chip.classList.add('used');
+
+        matchedIds.add(targetId);
+        sceneMatched++;
+        totalMatched++;
+        selectedChipId = null;
+        highlightChip(null);
+
+        fb.style.color = 'var(--success-green)';
+        fb.textContent = `✅ Correcte! ${mat.name}`;
+
+        document.getElementById('dragScore').textContent = `Identificats: ${totalMatched} / 32`;
+        document.getElementById('dragProgress').style.width = `${(totalMatched / 32) * 100}%`;
+
+        if (sceneMatched === DRAG_SCENES[currentSceneIdx].targets.length) {
+          if (currentSceneIdx < DRAG_SCENES.length - 1) {
+            fb.textContent = `🎉 Escena ${currentSceneIdx + 1} completada! Prem "Següent escena" per continuar.`;
+            document.getElementById('nextSceneBtn').style.display = 'inline-block';
+          } else {
+            setTimeout(() => {
+              document.getElementById('dragActive').style.display = 'none';
+              document.getElementById('dragEnd').style.display = 'block';
+              document.getElementById('dragFinalText').textContent =
+                `Has completat les 8 escenes (32 materials) amb ${totalErrors} ${totalErrors === 1 ? 'intent fallat' : 'intents fallats'}.`;
+            }, 600);
+          }
+        }
+      } else {
+        totalErrors++;
+        zone.classList.add('shake');
+        setTimeout(() => zone.classList.remove('shake'), 400);
+        fb.style.color = 'var(--danger-red)';
+        fb.textContent = '❌ Aquest nom no correspon a aquest objecte. Torna-ho a provar!';
+      }
+    }
+
+    document.getElementById('nextSceneBtn').addEventListener('click', () => {
+      currentSceneIdx++;
+      renderScene();
+    });
+
+    document.getElementById('restartDragBtn').addEventListener('click', initDragActivity);
 
     // =========================================================================
     // Renderitzat de la Guia d'Estudi agrupada per categories
@@ -850,7 +1292,6 @@
               <p>${formatDesc(item)}</p>
             </div>
           `;
-          // Clic a qualsevol punt de la targeta per obrir la imatge al 100% amb el nom i descripció
           card.addEventListener('click', () => openModal(item, true));
           grid.appendChild(card);
         });
@@ -862,6 +1303,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initQuiz();
+      initDragActivity();
       setTimeout(renderStudyGuide, 150);
     });
   </script>
