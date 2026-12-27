@@ -585,6 +585,7 @@
       align-items: center;
       justify-content: center;
       transition: background-color 0.15s;
+      z-index: 11;
     }
 
     .img-modal-close:hover {
@@ -592,6 +593,47 @@
       color: #ffffff;
       border-color: var(--danger-red);
     }
+
+    /* Botons de navegació lateral del modal (només a la Guia d'Estudi) */
+    .modal-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-primary);
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      z-index: 10;
+    }
+
+    [data-theme="dark"] .modal-nav-btn {
+      background: rgba(30, 41, 59, 0.92);
+      color: var(--text-primary);
+    }
+
+    .modal-nav-btn:hover {
+      background: var(--accent-color);
+      color: #ffffff;
+      border-color: var(--accent-color);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .modal-nav-btn.visible {
+      display: flex;
+    }
+
+    #modalPrev { left: 0.75rem; }
+    #modalNext { right: 0.75rem; }
 
     #modalImg {
       max-width: 100%;
@@ -617,6 +659,13 @@
     .img-modal-caption p {
       font-size: 0.9rem;
       color: var(--text-secondary);
+    }
+
+    .modal-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
     }
 
     footer {
@@ -732,21 +781,24 @@
       <div class="card">
         <h2 style="margin-bottom: 0.35rem;">Guia d'Estudi: 34 materials de laboratori</h2>
         <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.92rem;">
-          Els materials estan classificats per funció perquè et sigui més fàcil recordar-ne el nom i l'ús. <strong>Fes clic sobre qualsevol targeta</strong> per veure la imatge a mida 100%.
+          Els materials estan classificats per funció perquè et sigui més fàcil recordar-ne el nom i l'ús. <strong>Fes clic sobre qualsevol targeta</strong> per veure la imatge a mida 100% i navegar entre els materials amb les fletxes o el teclat.
         </p>
         <div id="studyContainer"></div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL LIGHTBOX -->
+  <!-- MODAL LIGHTBOX AMB NAVEGACIÓ -->
   <div id="imgModal" class="img-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de la imatge">
     <div class="img-modal-content">
       <button class="img-modal-close" id="modalClose" aria-label="Tancar imatge">&times;</button>
+      <button class="modal-nav-btn" id="modalPrev" aria-label="Material anterior">&#8249;</button>
+      <button class="modal-nav-btn" id="modalNext" aria-label="Material següent">&#8250;</button>
       <img id="modalImg" src="" alt="">
       <div class="img-modal-caption" id="modalCaption" style="display: none;">
         <h3 id="modalTitle"></h3>
         <p id="modalDesc"></p>
+        <div class="modal-counter" id="modalCounter"></div>
       </div>
     </div>
   </div>
@@ -924,36 +976,77 @@
     }
 
     // =========================================================================
-    // Visor Modal (Lightbox)
+    // Visor Modal (Lightbox) amb navegació per a la Guia d'Estudi
     // =========================================================================
     const imgModal = document.getElementById('imgModal');
     const modalImg = document.getElementById('modalImg');
     const modalCaption = document.getElementById('modalCaption');
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
+    const modalCounter = document.getElementById('modalCounter');
     const modalClose = document.getElementById('modalClose');
+    const modalPrev = document.getElementById('modalPrev');
+    const modalNext = document.getElementById('modalNext');
+
+    let currentModalIdx = -1;
+    let isStudyModal = false;
 
     function openModal(item, showCaption = true) {
+      isStudyModal = showCaption;
+      currentModalIdx = LAB_MATERIALS.findIndex(m => m.id === item.id);
+
       modalImg.src = item.imgUrl;
       modalImg.alt = showCaption ? item.name : 'Imatge de material de laboratori';
+
       if (showCaption) {
         modalTitle.textContent = item.name;
         modalDesc.innerHTML = formatDesc(item);
+        modalCounter.textContent = `${currentModalIdx + 1} / ${LAB_MATERIALS.length}`;
         modalCaption.style.display = 'block';
+        modalPrev.classList.add('visible');
+        modalNext.classList.add('visible');
       } else {
         modalCaption.style.display = 'none';
+        modalPrev.classList.remove('visible');
+        modalNext.classList.remove('visible');
       }
       imgModal.classList.add('open');
+    }
+
+    function navigateModal(direction) {
+      if (!isStudyModal || currentModalIdx === -1) return;
+      const total = LAB_MATERIALS.length;
+      currentModalIdx = (currentModalIdx + direction + total) % total;
+      openModal(LAB_MATERIALS[currentModalIdx], true);
     }
 
     function closeModal() {
       imgModal.classList.remove('open');
       modalImg.src = '';
+      isStudyModal = false;
     }
 
+    modalPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateModal(-1);
+    });
+
+    modalNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateModal(1);
+    });
+
     modalClose.addEventListener('click', closeModal);
-    imgModal.addEventListener('click', (e) => { if (e.target === imgModal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && imgModal.classList.contains('open')) closeModal(); });
+    imgModal.addEventListener('click', (e) => {
+      if (e.target === imgModal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!imgModal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft' && isStudyModal) navigateModal(-1);
+      if (e.key === 'ArrowRight' && isStudyModal) navigateModal(1);
+    });
 
     // =========================================================================
     // Mode Lluminós / Fosc
